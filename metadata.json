@@ -1,0 +1,6 @@
+{
+  "name": "خلفية الحمدلله الحية - Android Live Wallpaper",
+  "description": "تطبيق خلفية حية لنظام أندرويد بلغة Kotlin مع معاينة تفاعلية مباشرة وجميع ملفات المشروع البرمجية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,2 @@
+-keep class com.aliadeeb.alhamdulillahwallpaper.AlhamdulillahWallpaperService { *; }
+-keep class com.aliadeeb.alhamdulillahwallpaper.MainActivity { *; }
