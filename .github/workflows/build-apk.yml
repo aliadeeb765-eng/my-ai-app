@@ -28,11 +28,13 @@ jobs:
           npm install --legacy-peer-deps
           npm run build
 
-      - name: Setup Capacitor and Android
+      - name: Setup Clean Capacitor and Android
         run: |
+          rm -f capacitor.config.ts capacitor.config.js capacitor.config.json
+          rm -rf android
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          npx cap init "MyApp" "com.aliadeeb.myapp" --web-dir=dist || true
-          npx cap add android || true
+          npx cap init "Hamdulillah Wallpaper" "com.aliadeeb.wallpaper" --web-dir=dist
+          npx cap add android
           npx cap sync android
 
       - name: Build Debug APK
