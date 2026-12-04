@@ -33,7 +33,7 @@ jobs:
           rm -f capacitor.config.ts capacitor.config.js capacitor.config.json
           rm -rf android
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          npx cap init "Hamdulillah Wallpaper" "com.aliadeeb.wallpaper" --web-dir=dist
+          echo '{"appId":"com.aliadeeb.wallpaper","appName":"Hamdulillah Wallpaper","webDir":"dist"}' > capacitor.config.json
           npx cap add android
           npx cap sync android
 
