@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Native Live Wallpaper APK
 
 on:
   push:
@@ -12,54 +12,26 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
       - name: Setup Java JDK
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
 
-      - name: Install dependencies and build web
-        run: |
-          npm install --legacy-peer-deps
-          npm run build
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
-      - name: Setup Clean Capacitor and Android
+      - name: Build Native Debug APK
         run: |
-          rm -f capacitor.config.ts capacitor.config.js capacitor.config.json
-          rm -rf android
-          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          echo '{"appId":"com.aliadeeb.wallpaper","appName":"Hamdulillah Wallpaper","webDir":"dist"}' > capacitor.config.json
-          npx cap add android
-          npx cap sync android
-
-      - name: Fix Kotlin Duplicate Classes
-        run: |
-          cat << 'EOF' >> android/app/build.gradle
-          dependencies {
-              constraints {
-                  implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22") {
-                      because("kotlin-stdlib-jdk7 is now a part of kotlin-stdlib")
-                  }
-                  implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22") {
-                      because("kotlin-stdlib-jdk8 is now a part of kotlin-stdlib")
-                  }
-              }
-          }
-          EOF
-
-      - name: Build Debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          PROJECT_DIR=$(dirname $(find . -maxdepth 2 -name "settings.gradle.kts" | head -n 1))
+          echo "Building project in: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: live-wallpaper-apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
